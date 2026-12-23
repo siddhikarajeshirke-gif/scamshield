@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamShield — Local Message &amp; Link Checker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>ScamShield</h1>
+      <p class="tagline">Quickly check pasted messages and links for scams, suspicious patterns, and common malware
+        warning signs—right in your browser.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="scanner-input" class="panel" aria-labelledby="input-heading">
+      <h2 id="input-heading">Check a Message or Link</h2>
+      <label for="message-input" class="input-label">Paste a text message, email snippet, or URL below:</label>
+      <textarea id="message-input" name="message-input" rows="6" aria-describedby="input-hint"
+        placeholder="Paste a suspicious message or link here to scan it..."></textarea>
+      <div class="input-meta">
+        <p id="input-hint" class="input-hint">Paste a suspicious text, email, DM, or link to check it locally.</p>
+        <p id="char-count" class="char-count" aria-live="polite">0 characters</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="scan-btn" class="btn btn-primary">Scan Message</button>
+        <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+      </div>
+    </section>
+
+    <section id="scan-results" aria-labelledby="results-heading" aria-live="polite">
+      <h2 id="results-heading">Scan Results</h2>
+
+      <article id="risk-level-box" class="panel risk-box" data-risk="none" aria-labelledby="risk-level-heading">
+        <div class="risk-box-header">
+          <h3 id="risk-level-heading" class="risk-eyebrow">Risk Level</h3>
+          <p id="risk-level-badge" class="risk-badge">Awaiting Scan</p>
+        </div>
+        <p id="risk-level-summary" class="risk-summary placeholder-text">
+          Placeholder — this box will display <strong>Low Risk</strong>, <strong>Medium Risk</strong>, or <strong>High
+            Risk</strong> along with a brief summary after a message is scanned.
+        </p>
+      </article>
+
+      <aside id="safety-notice" class="safety-notice" role="note" aria-label="Safety notice">
+        <p>
+          <strong>Heads up:</strong> A genuine-looking message or a &ldquo;Low Risk&rdquo; result does not guarantee
+          safety. Scammers often impersonate real companies, banks, or people you know. Always verify unexpected
+          requests through an official website, app, or phone number before clicking links, sharing info, or downloading
+          files.
+        </p>
+      </aside>
+
+      <section id="threat-breakdown" class="panel" aria-labelledby="breakdown-heading">
+        <div class="section-heading-row">
+          <h3 id="breakdown-heading">Threat Breakdown</h3>
+          <p class="section-caption">4-category heuristic overview</p>
+        </div>
+        <div class="breakdown-grid">
+          <article id="threat-virus" class="threat-card" data-level="none" aria-labelledby="threat-virus-heading">
+            <div class="threat-card-header">
+              <h4 id="threat-virus-heading">Virus</h4>
+              <p class="threat-status">Pending</p>
+            </div>
+            <p class="threat-summary placeholder-text">Checks for fake virus alerts, scareware wording, and
+              malware-related claims.</p>
+          </article>
+
+          <article id="threat-social-engineering" class="threat-card" data-level="none"
+            aria-labelledby="threat-social-engineering-heading">
+            <div class="threat-card-header">
+              <h4 id="threat-social-engineering-heading">Social Engineering</h4>
+              <p class="threat-status">Pending</p>
+            </div>
+            <p class="threat-summary placeholder-text">Checks for urgency, threats, impersonation, and requests for
+              sensitive information.</p>
+          </article>
+
+          <article id="threat-suspicious-link" class="threat-card" data-level="none"
+            aria-labelledby="threat-suspicious-link-heading">
+            <div class="threat-card-header">
+              <h4 id="threat-suspicious-link-heading">Suspicious Link</h4>
+              <p class="threat-status">Pending</p>
+            </div>
+            <p class="threat-summary placeholder-text">Checks for shortened URLs, deceptive domains, unusual formats,
+              and risky link cues.</p>
+          </article>
+
+          <article id="threat-remote-download" class="threat-card" data-level="none"
+            aria-labelledby="threat-remote-download-heading">
+            <div class="threat-card-header">
+              <h4 id="threat-remote-download-heading">Remote / Download</h4>
+              <p class="threat-status">Pending</p>
+            </div>
+            <p class="threat-summary placeholder-text">Checks for remote-access tool requests and prompts to download
+              risky files or installers.</p>
+          </article>
+        </div>
+      </section>
+
+      <div id="detail-sections" class="detail-sections">
+        <section id="why-dangerous" class="panel detail-card" aria-labelledby="why-dangerous-heading">
+          <h3 id="why-dangerous-heading">Why It Is Dangerous</h3>
+          <p id="why-dangerous-content" class="placeholder-text">
+            Placeholder — an explanation of why any detected patterns may put you at risk will appear here.
+          </p>
+        </section>
+
+        <section id="flagged-phrases" class="panel detail-card" aria-labelledby="flagged-phrases-heading">
+          <h3 id="flagged-phrases-heading">Flagged Phrases</h3>
+          <ul id="flagged-phrases-list" class="placeholder-text">
+            <li>Placeholder — specific words, phrases, or links that triggered warnings will be listed here.</li>
+          </ul>
+        </section>
+
+        <section id="recommended-action" class="panel detail-card" aria-labelledby="recommended-action-heading">
+          <h3 id="recommended-action-heading">Recommended Action</h3>
+          <ul id="recommended-action-list" class="placeholder-text">
+            <li>Placeholder — practical next steps based on the detected risk level will appear here.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="panel" aria-label="How It Works">
+      <details class="how-it-works-details">
+        <summary class="how-it-works-summary">How It Works (Click to expand)</summary>
+        <div class="how-it-works-content">
+          <p>ScamShield inspects the text you paste directly inside your browser using a multi-stage pattern check:</p>
+          <ol class="stages-list">
+            <li>
+              <strong>Input Parsing:</strong> Reads the pasted text and extracts phrases, phone numbers, file names, and
+              web links without sending anything over the network.
+            </li>
+            <li>
+              <strong>Pattern &amp; Phrase Detection:</strong> Compares the text against common scam indicators,
+              including urgency tactics, impersonation cues, fake virus warnings, and requests for remote access or
+              downloads.
+            </li>
+            <li>
+              <strong>Link Inspection:</strong> Reviews URLs for suspicious traits such as link shorteners, lookalike
+              domains, IP-address links, or risky file extensions.
+            </li>
+            <li>
+              <strong>Risk Scoring &amp; Breakdown:</strong> Combines matched signals across four threat categories to
+              assign a Low Risk, Medium Risk, or High Risk level with clear explanations and next steps.
+            </li>
+          </ol>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        ScamShield runs completely locally in your browser as a heuristic and pattern-based check. Your pasted text is
+        not uploaded anywhere. Because no pattern checker can catch every threat, this tool does not guarantee 100%
+        malware or scam detection—always verify suspicious messages independently and keep your device&rsquo;s security
+        software up to date.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
